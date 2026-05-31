@@ -14,7 +14,14 @@ interface KPICardProps {
   textSecondaryColor: string;
 }
 
-function KPICard({ value, label, accentColor, backgroundColor, textColor, textSecondaryColor }: KPICardProps) {
+function KPICard({
+  value,
+  label,
+  accentColor,
+  backgroundColor,
+  textColor,
+  textSecondaryColor,
+}: KPICardProps) {
   return (
     <View
       style={[
@@ -35,7 +42,11 @@ export interface OrderHistoryKPIRowProps {
   inTransit: number;
 }
 
-export function OrderHistoryKPIRow({ thisMonth, pending, inTransit }: OrderHistoryKPIRowProps) {
+export function OrderHistoryKPIRow({
+  thisMonth,
+  pending,
+  inTransit,
+}: OrderHistoryKPIRowProps) {
   const colorScheme = useAppColorScheme();
   const colors = Colors[colorScheme];
   return (

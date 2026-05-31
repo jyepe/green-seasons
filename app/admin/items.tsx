@@ -381,6 +381,9 @@ function ItemListItem({
           ]}
           onPress={onEdit}
           disabled={isDeleting}
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${item.name}`}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
           <Ionicons name="pencil" size={18} color={colors.primary} />
         </TouchableOpacity>
@@ -392,6 +395,10 @@ function ItemListItem({
           ]}
           onPress={onDelete}
           disabled={isDeleting}
+          accessibilityRole="button"
+          accessibilityLabel={`Delete ${item.name}`}
+          accessibilityState={{ disabled: isDeleting, busy: isDeleting }}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
           {isDeleting ? (
             <ActivityIndicator size="small" color={colors.error} />

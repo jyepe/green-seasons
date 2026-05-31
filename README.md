@@ -4,11 +4,11 @@ A React Native app for restaurant produce ordering. Local restaurants browse and
 
 ## Roles
 
-| Role | App section | Key screens |
-|------|-------------|-------------|
-| Restaurant owner | `(tabs)/` | Dashboard, product catalog, cart, checkout, order history, favorites |
-| Admin | `admin/` | Analytics, items, pricing, orders by day, restaurants, employees, KPI charts |
-| Employee | `employee/` | Orders queue, truck load summary, profile |
+| Role             | App section | Key screens                                                                  |
+| ---------------- | ----------- | ---------------------------------------------------------------------------- |
+| Restaurant owner | `(tabs)/`   | Dashboard, product catalog, cart, checkout, order history, favorites         |
+| Admin            | `admin/`    | Analytics, items, pricing, orders by day, restaurants, employees, KPI charts |
+| Employee         | `employee/` | Orders queue, truck load summary, profile                                    |
 
 ## Stack
 
@@ -35,12 +35,12 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=...
 
 ## Dev commands
 
-| Command | Purpose |
-|---------|---------|
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` / `npm run lint:fix` | ESLint |
-| `npm run prettier:check` / `npm run prettier:fix` | Formatting |
-| `npm run check-all` | Typecheck + lint + prettier |
+| Command                                           | Purpose                     |
+| ------------------------------------------------- | --------------------------- |
+| `npm run typecheck`                               | `tsc --noEmit`              |
+| `npm run lint` / `npm run lint:fix`               | ESLint                      |
+| `npm run prettier:check` / `npm run prettier:fix` | Formatting                  |
+| `npm run check-all`                               | Typecheck + lint + prettier |
 
 ## Project structure
 

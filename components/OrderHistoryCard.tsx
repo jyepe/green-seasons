@@ -18,7 +18,9 @@ import { ORDER_DETAILS_QUERY_KEY } from '@/hooks/useOrderDetails';
 import { formatCurrency } from '@/utils/currency';
 import type { Order } from '@/lib/supabase';
 
-function inferDeliveryWindow(deliveryAt: string | null | undefined): string | null {
+function inferDeliveryWindow(
+  deliveryAt: string | null | undefined
+): string | null {
   if (!deliveryAt) return null;
   const hour = new Date(deliveryAt).getHours();
   if (hour === 6) return '6–9 AM';
@@ -26,10 +28,16 @@ function inferDeliveryWindow(deliveryAt: string | null | undefined): string | nu
   return null;
 }
 
-function relativeDeliveryDay(deliveryAt: string | null | undefined): string | null {
+function relativeDeliveryDay(
+  deliveryAt: string | null | undefined
+): string | null {
   if (!deliveryAt) return null;
   const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const todayStart = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
   const delivery = new Date(deliveryAt);
   const deliveryStart = new Date(
     delivery.getFullYear(),
@@ -58,7 +66,11 @@ export interface OrderHistoryCardProps {
   onReorderComplete: (success: boolean) => void;
 }
 
-export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHistoryCardProps) {
+export function OrderHistoryCard({
+  order,
+  onPress,
+  onReorderComplete,
+}: OrderHistoryCardProps) {
   const colorScheme = useAppColorScheme();
   const colors = Colors[colorScheme];
   const queryClient = useQueryClient();
@@ -76,7 +88,9 @@ export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHis
     : 'No delivery date';
   const displayId = `#${order.id.slice(0, 8)}`;
   const displayDate = formatCardDate(order.created_at);
-  const displayTotal = formatCurrency(order.final_total_amount ?? order.total_amount);
+  const displayTotal = formatCurrency(
+    order.final_total_amount ?? order.total_amount
+  );
   const priceNotFinal = order.final_total_amount == null;
 
   const handleReorder = async () => {
@@ -88,7 +102,9 @@ export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHis
         staleTime: 5 * 60 * 1000,
       });
       const results = await Promise.allSettled(
-        items.map(item => addToCart({ itemId: item.item_id, quantityDelta: item.quantity }))
+        items.map(item =>
+          addToCart({ itemId: item.item_id, quantityDelta: item.quantity })
+        )
       );
       const hasFailures = results.some(r => r.status === 'rejected');
       onReorderComplete(!hasFailures);
@@ -114,14 +130,25 @@ export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHis
       {/* Row 1: ID + date + total */}
       <View style={styles.row}>
         <View style={styles.idDateRow}>
-          <Text style={[styles.orderId, { color: colors.text }]}>{displayId}</Text>
-          <Text style={[styles.separator, { color: colors.textSecondary }]}> · </Text>
-          <Text style={[styles.orderDate, { color: colors.textSecondary }]}>{displayDate}</Text>
+          <Text style={[styles.orderId, { color: colors.text }]}>
+            {displayId}
+          </Text>
+          <Text style={[styles.separator, { color: colors.textSecondary }]}>
+            {' '}
+            ·{' '}
+          </Text>
+          <Text style={[styles.orderDate, { color: colors.textSecondary }]}>
+            {displayDate}
+          </Text>
         </View>
         <View style={styles.totalColumn}>
-          <Text style={[styles.total, { color: colors.primary }]}>{displayTotal}</Text>
+          <Text style={[styles.total, { color: colors.primary }]}>
+            {displayTotal}
+          </Text>
           {priceNotFinal && (
-            <Text style={[styles.priceNotFinal, { color: colors.textSecondary }]}>
+            <Text
+              style={[styles.priceNotFinal, { color: colors.textSecondary }]}
+            >
               Price not final
             </Text>
           )}
@@ -138,7 +165,9 @@ export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHis
         </Text>
         <View style={styles.actions}>
           <View style={[styles.badge, { backgroundColor: `${statusColor}22` }]}>
-            <Text style={[styles.badgeText, { color: statusColor }]}>{statusLabel}</Text>
+            <Text style={[styles.badgeText, { color: statusColor }]}>
+              {statusLabel}
+            </Text>
           </View>
           <TouchableOpacity
             style={[styles.reorderBtn, { borderColor: colors.primary }]}
@@ -150,7 +179,9 @@ export function OrderHistoryCard({ order, onPress, onReorderComplete }: OrderHis
             {isReordering ? (
               <ActivityIndicator size="small" color={colors.primary} />
             ) : (
-              <Text style={[styles.reorderText, { color: colors.primary }]}>Reorder</Text>
+              <Text style={[styles.reorderText, { color: colors.primary }]}>
+                Reorder
+              </Text>
             )}
           </TouchableOpacity>
         </View>

@@ -54,20 +54,20 @@ Single ~1500-line module that owns the Supabase client and **all** server intera
 
 ## Project Structure
 
-| Directory | Purpose |
-|-----------|---------|
-| `app/` | Screens and navigation structure (Expo Router) |
+| Directory     | Purpose                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `app/`        | Screens and navigation structure (Expo Router)                                                         |
 | `components/` | Reusable UI, organized by area (`admin/`, `auth/`, `employee/`, `products/`) plus `ui/` for primitives |
-| `hooks/` | Custom React hooks (`useX.ts` format) |
-| `reducers/` | Form and screen state reducers |
-| `lib/` | Supabase client and shared utilities (`lib/utils/`) |
-| `constants/` | Design tokens (Colors, Routes) |
-| `config/` | Environment helpers |
-| `assets/` | Images and fonts |
-| `scripts/` | Maintenance utilities |
-| `supabase/` | Migrations, RPC functions, and Edge Functions |
-| `docs/` | Reference docs for the Supabase layer (see below) |
-| `.Jules/` | Journal entries from prior agent passes — check when touching the same areas |
+| `hooks/`      | Custom React hooks (`useX.ts` format)                                                                  |
+| `reducers/`   | Form and screen state reducers                                                                         |
+| `lib/`        | Supabase client and shared utilities (`lib/utils/`)                                                    |
+| `constants/`  | Design tokens (Colors, Routes)                                                                         |
+| `config/`     | Environment helpers                                                                                    |
+| `assets/`     | Images and fonts                                                                                       |
+| `scripts/`    | Maintenance utilities                                                                                  |
+| `supabase/`   | Migrations, RPC functions, and Edge Functions                                                          |
+| `docs/`       | Reference docs for the Supabase layer (see below)                                                      |
+| `.Jules/`     | Journal entries from prior agent passes — check when touching the same areas                           |
 
 ### Reference docs in `docs/`
 
@@ -83,14 +83,14 @@ Read the relevant doc before making non-trivial changes to those areas.
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `npm start` / `npm run android` / `npm run ios` / `npm run web` | Expo dev server / platform launchers |
-| `npm run typecheck` | `tsc --noEmit` (strict mode) |
-| `npm run lint` / `npm run lint:fix` | ESLint (Expo flat config) |
-| `npm run prettier:check` / `npm run prettier:fix` | Formatting |
-| `npm run check-all` | Typecheck + lint + prettier — run before claiming work is done |
-| `npm run reset-project` | Wipes generated Expo state (`scripts/reset-project.js`) |
+| Command                                                         | Purpose                                                        |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| `npm start` / `npm run android` / `npm run ios` / `npm run web` | Expo dev server / platform launchers                           |
+| `npm run typecheck`                                             | `tsc --noEmit` (strict mode)                                   |
+| `npm run lint` / `npm run lint:fix`                             | ESLint (Expo flat config)                                      |
+| `npm run prettier:check` / `npm run prettier:fix`               | Formatting                                                     |
+| `npm run check-all`                                             | Typecheck + lint + prettier — run before claiming work is done |
+| `npm run reset-project`                                         | Wipes generated Expo state (`scripts/reset-project.js`)        |
 
 There is **no test runner configured**. Treat `npm run check-all` as the verification gate. If you add tests, add a script and standardize on `*.test.ts(x)`.
 

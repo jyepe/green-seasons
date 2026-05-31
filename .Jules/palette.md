@@ -49,3 +49,8 @@
 
 **Learning:** Swipe-to-delete patterns are notoriously inaccessible for users who cannot perform complex gestures. Adding `accessibilityActions` to the list item container provides a native, menu-driven way for screen reader users to access hidden actions (like Delete) without swiping.
 **Action:** Always implement `accessibilityActions` and `onAccessibilityAction` when using swipeable rows to ensure functional parity for assistive technology users.
+
+## 2024-05-26 - Action Item Buttons Accessibility
+
+**Learning:** When rendering item actions inside map functions (e.g. edit/delete icon buttons for administrative items), omitting dynamic content from `accessibilityLabel` results in screen readers just announcing "Edit button, Delete button" over and over. Furthermore, standard icon-only buttons (like 36x36px `Ionicons`) fail the 44x44px touch target requirement on mobile.
+**Action:** Always inject `item.name` (or a unique identifier) into the `accessibilityLabel` for administrative item actions (e.g. `Delete ${item.name}`), and explicitly set `hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}` to improve tap accuracy on small icon buttons.
