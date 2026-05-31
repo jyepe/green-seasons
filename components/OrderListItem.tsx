@@ -138,7 +138,11 @@ export function OrderFilterTabs({
         {(Object.keys(FILTER_LABELS) as FilterStatus[]).map(status => (
           <OrderFilterChip
             key={status}
-            label={counts != null ? `${FILTER_LABELS[status]} ${counts[status]}` : FILTER_LABELS[status]}
+            label={
+              counts != null
+                ? `${FILTER_LABELS[status]} ${counts[status]}`
+                : FILTER_LABELS[status]
+            }
             isActive={activeFilter === status}
             onPress={() => onFilterChange(status)}
           />

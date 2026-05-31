@@ -316,12 +316,7 @@ export default function OrderDetailsScreen() {
   const isUnfinalized = orderSummary.final_total <= 0;
 
   const statusPill = (
-    <View
-      style={[
-        styles.statusPill,
-        { backgroundColor: statusColor + '20' },
-      ]}
-    >
+    <View style={[styles.statusPill, { backgroundColor: statusColor + '20' }]}>
       <Ionicons name={statusInfo.icon} size={14} color={statusColor} />
       <Text style={[styles.statusPillText, { color: statusColor }]}>
         {formatStatus(status).toUpperCase()}
@@ -421,9 +416,7 @@ export default function OrderDetailsScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Edit delivery date"
                 >
-                  <Text
-                    style={[styles.fieldValue, { color: colors.primary }]}
-                  >
+                  <Text style={[styles.fieldValue, { color: colors.primary }]}>
                     {formatDate(orderSummary.delivery_at)}
                   </Text>
                   <Ionicons name="pencil" size={14} color={colors.primary} />
@@ -440,9 +433,7 @@ export default function OrderDetailsScreen() {
 
           {/* Row C: Restaurant */}
           <View style={styles.fieldBlock}>
-            <Text
-              style={[styles.fieldLabel, { color: colors.textSecondary }]}
-            >
+            <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>
               Restaurant
             </Text>
             <Text style={[styles.fieldValue, { color: colors.text }]}>
@@ -532,11 +523,7 @@ export default function OrderDetailsScreen() {
               <ActivityIndicator size="small" color={colors.primary} />
             ) : (
               <>
-                <Ionicons
-                  name="eye-outline"
-                  size={20}
-                  color={colors.primary}
-                />
+                <Ionicons name="eye-outline" size={20} color={colors.primary} />
                 <Text
                   style={[styles.invoiceButtonText, { color: colors.primary }]}
                 >
@@ -633,10 +620,7 @@ export default function OrderDetailsScreen() {
                       {item.item_name}
                     </Text>
                     <Text
-                      style={[
-                        styles.itemMeta,
-                        { color: colors.textSecondary },
-                      ]}
+                      style={[styles.itemMeta, { color: colors.textSecondary }]}
                     >
                       Qty: {item.quantity} × {formatCurrency(unitPrice)}
                     </Text>

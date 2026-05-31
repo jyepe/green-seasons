@@ -1,5 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, SectionList, StyleSheet, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  SectionList,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -24,7 +30,11 @@ type OrderSection = { title: string; data: Order[] };
 
 function groupOrdersByDate(orders: Order[]): OrderSection[] {
   const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const todayStart = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
   const yesterdayStart = new Date(todayStart.getTime() - 86_400_000);
 
   const keys: string[] = [];
@@ -40,7 +50,11 @@ function groupOrdersByDate(orders: Order[]): OrderSection[] {
       key = 'YESTERDAY';
     } else {
       key = d
-        .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+        .toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+        })
         .replace(',', '')
         .toUpperCase();
     }
@@ -66,12 +80,17 @@ export default function OrderHistoryScreen() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterStatus>('all');
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: 'success' | 'error';
+  } | null>(null);
 
   const searchFiltered = useMemo(
     () =>
       searchQuery.trim()
-        ? orders.filter(o => o.id.toLowerCase().includes(searchQuery.toLowerCase().trim()))
+        ? orders.filter(o =>
+            o.id.toLowerCase().includes(searchQuery.toLowerCase().trim())
+          )
         : orders,
     [orders, searchQuery]
   );
@@ -89,7 +108,10 @@ export default function OrderHistoryScreen() {
     return {
       thisMonth: orders.filter(o => {
         const d = new Date(o.created_at);
-        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        return (
+          d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth()
+        );
       }).length,
       pending: orders.filter(o => o.status === 'pending').length,
       inTransit: orders.filter(o => o.status === 'in_transit').length,
@@ -106,7 +128,10 @@ export default function OrderHistoryScreen() {
     [searchFiltered]
   );
 
-  const sections = useMemo(() => groupOrdersByDate(filteredOrders), [filteredOrders]);
+  const sections = useMemo(
+    () => groupOrdersByDate(filteredOrders),
+    [filteredOrders]
+  );
 
   const handleReorderComplete = (success: boolean) => {
     setToast(
@@ -119,7 +144,9 @@ export default function OrderHistoryScreen() {
   if (isLoading) return <LoadingView />;
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <TouchableOpacity
           onPress={() => router.back()}
@@ -129,7 +156,9 @@ export default function OrderHistoryScreen() {
         >
           <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]}>Order History</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          Order History
+        </Text>
         <View style={{ width: 32 }} />
       </View>
       <SectionList<Order, OrderSection>
@@ -144,7 +173,9 @@ export default function OrderHistoryScreen() {
         )}
         renderSectionHeader={({ section }) => (
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
+            <Text
+              style={[styles.sectionTitle, { color: colors.textSecondary }]}
+            >
               {section.title}
             </Text>
           </View>
